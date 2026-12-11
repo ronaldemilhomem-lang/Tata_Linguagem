@@ -1,0 +1,5 @@
+importar biblioteca.tempo como t
+d = t.data(2024, 2, 28)
+mostrar(t.formatar_data(t.adicionar_dias(d, 1)))
+i = t.de_utc(t.data(1970, 1, 1), t.horário(0, 0, 0))
+mostrar(t.formatar_utc(i))

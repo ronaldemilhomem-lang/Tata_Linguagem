@@ -1,0 +1,6 @@
+classe Painel:
+    passar
+    público função mostrar() -> texto:
+        retornar "painel"
+p = Painel()
+mostrar(p.mostrar())

@@ -1,0 +1,7 @@
+registro Nó:
+    valor: inteiro
+    filhos: lista[Nó]
+a = Nó(1, [])
+b = a
+a.filhos.adicionar(b)
+mostrar(b, a)

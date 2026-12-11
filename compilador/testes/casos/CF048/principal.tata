@@ -1,0 +1,3 @@
+registro R:
+    dados: opcional[lista[inteiro]] = ausente
+r = R()

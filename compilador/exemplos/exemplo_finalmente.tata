@@ -1,0 +1,17 @@
+# O retorno é adquirido antes de finalmente.
+função exemplo() -> inteiro:
+    numero = 10
+    tentar:
+        retornar numero
+    finalmente:
+        numero = 20
+        mostrar("Limpeza:", numero)
+
+mostrar("Retorno:", exemplo())
+
+tentar:
+    mostrar(1 / 0)
+capturar erro:
+    copia: falha = erro
+    mostrar(copia.código, copia.mensagem)
+    mostrar(copia.arquivo, copia.linha, copia.coluna)

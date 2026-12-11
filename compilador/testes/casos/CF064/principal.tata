@@ -1,0 +1,3 @@
+detalhar(tipos.inteiro = inteiro32):
+    n: inteiro = 10
+    mostrar(n)

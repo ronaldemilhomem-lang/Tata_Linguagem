@@ -1,0 +1,4 @@
+tentar:
+    lançar "Falha primária"
+finalmente:
+    mostrar("Encerrado")

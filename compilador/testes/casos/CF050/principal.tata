@@ -1,0 +1,4 @@
+classe C:
+    x: inteiro = 1
+obj = C()
+mostrar(obj.x)

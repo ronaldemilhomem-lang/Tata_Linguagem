@@ -1,0 +1,9 @@
+classe Item:
+    público n: inteiro
+    público construtor():
+        tentar:
+            este.n = inteiro("abc")
+        capturar erro:
+            este.n = 0
+i = Item()
+mostrar(i.n)

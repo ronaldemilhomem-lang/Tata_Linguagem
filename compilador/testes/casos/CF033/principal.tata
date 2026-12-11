@@ -1,0 +1,2 @@
+x: opcional[inteiro] = ausente
+mostrar(obter_valor(x))

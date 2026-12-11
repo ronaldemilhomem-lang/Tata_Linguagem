@@ -1,0 +1,10 @@
+classe Contador:
+    público n: inteiro = 0
+    público função alterar() -> inteiro:
+        este.n = 9
+        retornar 1
+a = Contador()
+tentar:
+    a.n += a.alterar()
+capturar erro:
+    mostrar(erro.código, a.n)

@@ -1,0 +1,16 @@
+abstrata classe Item:
+    protegido nome: texto
+    protegido construtor(nome: texto):
+        este.nome = nome
+    público abstrata função preço_item() -> inteiro
+    público função nome_item() -> texto:
+        retornar este.nome
+classe Produto herda Item:
+    privado preço: inteiro
+    público construtor(nome: texto, preço: inteiro):
+        ancestral(nome)
+        este.preço = preço
+    público sobrescrever função preço_item() -> inteiro:
+        retornar este.preço
+p: Item = Produto("Caderno", 1500)
+mostrar(p.nome_item(), p.preço_item())

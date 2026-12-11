@@ -1,0 +1,4 @@
+classe C:
+    passar
+x: opcional[C] = ausente
+mostrar(x)

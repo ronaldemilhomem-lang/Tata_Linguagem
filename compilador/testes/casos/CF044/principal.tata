@@ -1,0 +1,4 @@
+função f(x: booleano) -> inteiro:
+    se x:
+        retornar 1
+mostrar(f(falso))

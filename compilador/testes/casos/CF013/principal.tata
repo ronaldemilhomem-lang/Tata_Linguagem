@@ -1,0 +1,2 @@
+importar util.texto como tx
+mostrar(tx.dobro(5))

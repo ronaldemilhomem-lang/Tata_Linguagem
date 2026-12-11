@@ -1,0 +1,4 @@
+registro Caixa[T]:
+    conteúdo: T
+b = Caixa(42)
+mostrar(b)

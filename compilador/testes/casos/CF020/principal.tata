@@ -1,0 +1,7 @@
+tentar:
+    tentar:
+        lançar "primária"
+    finalmente:
+        lançar "secundária"
+capturar erro:
+    mostrar(erro.mensagem, erro.suprimidas, erro.primeira_secundária)

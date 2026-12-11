@@ -1,0 +1,6 @@
+tentar:
+    lançar "problema"
+capturar erro:
+    outra = erro
+    p = presente(erro)
+    mostrar(erro.código, outra == erro, tem_valor(p))

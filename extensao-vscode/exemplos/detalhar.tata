@@ -1,0 +1,3 @@
+detalhar(tipos.inteiro = inteiro64):
+    variável valor = 42
+    mostrar(valor)

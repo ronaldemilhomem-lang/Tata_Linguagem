@@ -1,0 +1,18 @@
+# Listas e cópias independentes
+notas = [7, 8, 9]
+copia = notas
+copia[0] = 10
+mostrar(notas, copia)
+
+# Dicionário com ordem de inserção
+agenda: dicionário[texto, inteiro] = {}
+agenda["Ana"] = 21
+agenda["Bia"] = 22
+mostrar(agenda)
+mostrar(valor_ou(agenda.obter("Carlos"), 0))
+
+# Tupla e valor opcional
+pessoa = ("Ana", 21)
+mostrar(pessoa[0], pessoa[1])
+apelido: opcional[texto] = ausente
+mostrar(valor_ou(apelido, "Visitante"))

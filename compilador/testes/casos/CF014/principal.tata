@@ -1,0 +1,8 @@
+função qual(n: inteiro32) -> texto:
+    retornar "32"
+função qual(n: inteiro64) -> texto:
+    retornar "64"
+função identidade[T](x: T) -> T:
+    retornar x
+longo: inteiro64 = 1
+mostrar(qual(1), qual(longo), identidade("Tatá"))

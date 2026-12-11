@@ -1,0 +1,3 @@
+função somar(a: inteiro, b: inteiro) -> inteiro:
+    retornar a + b
+mostrar(somar(10, 20))

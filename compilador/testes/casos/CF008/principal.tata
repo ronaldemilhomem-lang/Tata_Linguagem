@@ -1,0 +1,4 @@
+importar biblioteca.textos como tx
+s = "e\u{301}"
+mostrar(tamanho(s), tamanho_bytes(s), s == "é")
+mostrar(tx.normalizar_nfc(s) == "é")

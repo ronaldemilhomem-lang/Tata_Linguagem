@@ -1,0 +1,12 @@
+soma = 0
+para n em intervalo(1, 6):
+    se n == 3:
+        continuar
+    soma += n
+repetir 2 vezes:
+    soma += 1
+escolher soma:
+    caso 14:
+        mostrar(soma)
+    padrão:
+        mostrar("inesperado")

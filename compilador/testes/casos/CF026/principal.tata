@@ -1,0 +1,7 @@
+importar biblioteca.arquivos como arq
+arq.criar_texto("resultado.txt", "Tatá!")
+tentar:
+    arq.criar_texto("resultado.txt", "alterado")
+capturar erro:
+    mostrar(erro.código)
+mostrar(arq.ler_texto("resultado.txt"))

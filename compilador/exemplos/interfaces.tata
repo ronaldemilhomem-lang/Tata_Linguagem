@@ -1,0 +1,18 @@
+# Interface, despacho virtual e conversão verificada
+interface Exibível:
+    função descrever() -> texto
+
+classe Animal implementa Exibível:
+    público virtual função descrever() -> texto:
+        retornar "Animal"
+
+classe Gato herda Animal:
+    público sobrescrever função descrever() -> texto:
+        retornar "Gato"
+
+animal: Exibível = Gato()
+mostrar(animal.descrever())
+talvez = tentar_converter::[Gato](animal)
+se tem_valor(talvez):
+    gato = obter_valor(talvez)
+    mostrar(gato == animal)

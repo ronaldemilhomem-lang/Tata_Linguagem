@@ -1,0 +1,2 @@
+registro R:
+    próximo: opcional[R]

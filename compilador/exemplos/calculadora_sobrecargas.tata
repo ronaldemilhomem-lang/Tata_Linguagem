@@ -1,0 +1,9 @@
+classe Calculadora:
+    público estática função somar(a: inteiro, b: inteiro) -> inteiro:
+        retornar a + b
+
+    público estática função somar(a: decimal, b: decimal) -> decimal:
+        retornar a + b
+
+mostrar(Calculadora.somar(10, 20))
+mostrar(Calculadora.somar(2.5, 3.5))

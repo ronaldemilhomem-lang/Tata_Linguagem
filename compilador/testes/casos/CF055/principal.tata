@@ -1,0 +1,5 @@
+detalhar(erros.tratamento = explícito):
+    tentar:
+        lançar "x"
+    capturar erro:
+        mostrar(erro.código)

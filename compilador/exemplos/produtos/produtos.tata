@@ -1,0 +1,12 @@
+módulo produtos
+
+público classe Produto:
+    público nome: texto
+    público preço: decimal
+
+    público construtor(nome: texto, preço: decimal):
+        este.nome = nome
+        este.preço = preço
+
+    público função exibir():
+        mostrar(este.nome, este.preço)

@@ -1,0 +1,3 @@
+detalhar(otimização.verificações = eliminar_com_prova):
+    n = 4
+    mostrar(n + 2)

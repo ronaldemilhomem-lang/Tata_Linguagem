@@ -1,0 +1,6 @@
+a = [1, 2]
+b = a
+b[0] = 9
+para item em a:
+    a.adicionar(item)
+mostrar(a, b)

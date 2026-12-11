@@ -1,0 +1,6 @@
+função obter() -> inteiro:
+    tentar:
+        retornar 1
+    finalmente:
+        retornar 2
+mostrar(obter())

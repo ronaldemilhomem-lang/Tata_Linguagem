@@ -1,0 +1,6 @@
+classe Grupo:
+    público itens: lista[inteiro] = []
+a = Grupo()
+b = Grupo()
+a.itens.adicionar(1)
+mostrar(a.itens, b.itens)

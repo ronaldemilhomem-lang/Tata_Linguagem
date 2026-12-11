@@ -1,0 +1,10 @@
+# Exemplos de bases e operações de bits
+valor = 0b1100
+mascara = 0x0A
+mostrar("Binário e hexadecimal:", valor, mascara)
+mostrar("E bit a bit:", valor & mascara)
+mostrar("OU bit a bit:", valor | mascara)
+mostrar("XOR:", valor ^ mascara)
+mostrar("Complemento:", ~valor)
+mostrar("Deslocamento:", valor << 1, valor >> 1)
+mostrar("Potência:", 2.0 ** -3)

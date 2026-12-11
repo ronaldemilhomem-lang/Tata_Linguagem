@@ -1,0 +1,2 @@
+v: opcional[opcional[inteiro]] = ausente
+mostrar(presente::[opcional[inteiro]](ausente), v)

@@ -1,0 +1,4 @@
+tentar:
+    lançar "x"
+capturar erro:
+    erro = erro

@@ -1,0 +1,10 @@
+interface Descritível:
+    função descrever() -> texto
+classe Base implementa Descritível:
+    público virtual função descrever() -> texto:
+        retornar "base"
+classe Derivada herda Base:
+    público sobrescrever função descrever() -> texto:
+        retornar "derivada"
+a: Descritível = Derivada()
+mostrar(a.descrever())

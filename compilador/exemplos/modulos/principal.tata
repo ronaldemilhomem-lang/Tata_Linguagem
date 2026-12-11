@@ -1,0 +1,4 @@
+importar calculos como calc
+
+mostrar(calc.quadruplo(5))
+mostrar(calc.fator)

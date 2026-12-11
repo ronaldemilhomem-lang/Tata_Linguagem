@@ -1,0 +1,4 @@
+importar produtos
+
+item = produtos.Produto("Teclado", 150.0)
+item.exibir()

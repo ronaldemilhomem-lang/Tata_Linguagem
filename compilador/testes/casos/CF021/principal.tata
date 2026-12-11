@@ -1,0 +1,7 @@
+função obter() -> inteiro:
+    n = 10
+    tentar:
+        retornar n
+    finalmente:
+        n = 20
+mostrar(obter())

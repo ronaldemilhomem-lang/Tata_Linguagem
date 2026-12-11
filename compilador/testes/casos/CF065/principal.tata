@@ -1,0 +1,3 @@
+detalhar(otimização.verificações = manter):
+    n = 4
+    mostrar(n + 2)

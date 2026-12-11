@@ -1,0 +1,17 @@
+classe Animal:
+    público virtual função falar() -> texto:
+        retornar "Som de animal"
+
+classe Gato herda Animal:
+    público sobrescrever função falar() -> texto:
+        retornar "Miau!"
+
+classe Cachorro herda Animal:
+    público sobrescrever função falar() -> texto:
+        retornar "Au au!"
+
+animal: Animal = Gato()
+mostrar(animal.falar())
+
+animal = Cachorro()
+mostrar(animal.falar())

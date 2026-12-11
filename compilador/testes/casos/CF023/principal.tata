@@ -1,0 +1,4 @@
+tentar:
+    lançar "x\n"
+capturar erro:
+    mostrar(erro)

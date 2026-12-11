@@ -1,0 +1,3 @@
+# Primeiro programa
+nome = ler("Qual é seu nome? ")
+mostrar("Olá,", nome)

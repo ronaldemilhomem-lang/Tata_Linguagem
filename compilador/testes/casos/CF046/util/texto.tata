@@ -1,0 +1,4 @@
+módulo util.texto
+
+público função dobro(n: inteiro) -> inteiro:
+    retornar n * 2

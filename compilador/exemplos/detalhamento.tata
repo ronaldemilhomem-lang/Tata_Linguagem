@@ -1,0 +1,9 @@
+detalhar(tipos.inteiro = "inteiro64",):
+    n = 2147483647
+    mostrar(n + 1)
+    detalhar(tipos.inteiro = inteiro8):
+        curto = 20
+        mostrar(curto)
+    detalhar(tipos.inteiro = automático, tipos.inferência = explícita):
+        normal: inteiro = 40
+        mostrar(normal)

@@ -1,0 +1,7 @@
+soma = 0
+enquanto verdadeiro:
+    número = inteiro(ler())
+    se número == 0:
+        parar
+    soma += número
+mostrar(soma)

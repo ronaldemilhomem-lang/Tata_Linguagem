@@ -1,0 +1,6 @@
+classe C:
+    passar
+função criar() -> C:
+    detalhar(memória.alocação = pilha):
+        retornar C()
+obj = criar()

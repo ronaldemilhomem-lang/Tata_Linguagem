@@ -1,0 +1,20 @@
+interface I:
+    função f(n: inteiro) -> texto
+    função f(n: texto) -> texto
+classe A implementa I:
+    público constante N: inteiro = 2
+    público x: inteiro
+    público construtor():
+        este.x = 0
+    público construtor(x: inteiro):
+        este.x = x
+    público estática função criar(n: inteiro) -> A:
+        retornar A(n)
+    público função f(n: inteiro) -> texto:
+        retornar "int"
+    público função f(n: texto) -> texto:
+        retornar n
+    público estática função dobro(n: inteiro) -> inteiro:
+        retornar n * A.N
+x: I = A.criar(4)
+mostrar(x.f(1), x.f("oi"), A.dobro(4), A().x)

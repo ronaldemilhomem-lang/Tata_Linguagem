@@ -1,0 +1,2943 @@
+{
+  "versão": "0.9.0",
+  "gramática": "0.8.0",
+  "edição_alvo": "1.0",
+  "natureza": "contratos planejados, não implementação",
+  "núcleo": "Nomes predefinidos das etapas 03–08 (console incluído); F0802 pode ocorrer no ingresso de qualquer chamada; retenções/adaptações F0803 separadas no site.",
+  "módulos": [
+    {
+      "módulo": "biblioteca.matemática",
+      "descrição": "Operações básicas de precisão definida; sem dependência de libm externa obrigatória",
+      "estado": "planejado 1.0",
+      "tipos": [],
+      "constantes": [
+        {
+          "nome": "PI",
+          "tipo": "decimal64",
+          "bits": "0x400921fb54442d18",
+          "valor_fonte": "3.141592653589793"
+        },
+        {
+          "nome": "EULER",
+          "tipo": "decimal64",
+          "bits": "0x4005bf0a8b145769",
+          "valor_fonte": "2.718281828459045"
+        }
+      ],
+      "funções": [
+        {
+          "id": "biblioteca.matemática.mínimo#1",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro8"
+            ],
+            [
+              "b",
+              "inteiro8"
+            ]
+          ],
+          "retorno": "inteiro8",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#1",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro8"
+            ],
+            [
+              "b",
+              "inteiro8"
+            ]
+          ],
+          "retorno": "inteiro8",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#1",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro8"
+            ],
+            [
+              "menor",
+              "inteiro8"
+            ],
+            [
+              "maior",
+              "inteiro8"
+            ]
+          ],
+          "retorno": "inteiro8",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#1",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro8"
+            ]
+          ],
+          "retorno": "inteiro8",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0301"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#2",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro16"
+            ],
+            [
+              "b",
+              "inteiro16"
+            ]
+          ],
+          "retorno": "inteiro16",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#2",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro16"
+            ],
+            [
+              "b",
+              "inteiro16"
+            ]
+          ],
+          "retorno": "inteiro16",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#2",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro16"
+            ],
+            [
+              "menor",
+              "inteiro16"
+            ],
+            [
+              "maior",
+              "inteiro16"
+            ]
+          ],
+          "retorno": "inteiro16",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#2",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro16"
+            ]
+          ],
+          "retorno": "inteiro16",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0301"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#3",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro32"
+            ],
+            [
+              "b",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "inteiro32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#3",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro32"
+            ],
+            [
+              "b",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "inteiro32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#3",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro32"
+            ],
+            [
+              "menor",
+              "inteiro32"
+            ],
+            [
+              "maior",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "inteiro32",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#3",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "inteiro32",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0301"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#4",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro64"
+            ],
+            [
+              "b",
+              "inteiro64"
+            ]
+          ],
+          "retorno": "inteiro64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#4",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "inteiro64"
+            ],
+            [
+              "b",
+              "inteiro64"
+            ]
+          ],
+          "retorno": "inteiro64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#4",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro64"
+            ],
+            [
+              "menor",
+              "inteiro64"
+            ],
+            [
+              "maior",
+              "inteiro64"
+            ]
+          ],
+          "retorno": "inteiro64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#4",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "inteiro64"
+            ]
+          ],
+          "retorno": "inteiro64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0301"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#5",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "natural8"
+            ],
+            [
+              "b",
+              "natural8"
+            ]
+          ],
+          "retorno": "natural8",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#5",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "natural8"
+            ],
+            [
+              "b",
+              "natural8"
+            ]
+          ],
+          "retorno": "natural8",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#5",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "natural8"
+            ],
+            [
+              "menor",
+              "natural8"
+            ],
+            [
+              "maior",
+              "natural8"
+            ]
+          ],
+          "retorno": "natural8",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#5",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "natural8"
+            ]
+          ],
+          "retorno": "natural8",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#6",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "natural16"
+            ],
+            [
+              "b",
+              "natural16"
+            ]
+          ],
+          "retorno": "natural16",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#6",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "natural16"
+            ],
+            [
+              "b",
+              "natural16"
+            ]
+          ],
+          "retorno": "natural16",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#6",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "natural16"
+            ],
+            [
+              "menor",
+              "natural16"
+            ],
+            [
+              "maior",
+              "natural16"
+            ]
+          ],
+          "retorno": "natural16",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#6",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "natural16"
+            ]
+          ],
+          "retorno": "natural16",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#7",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "natural32"
+            ],
+            [
+              "b",
+              "natural32"
+            ]
+          ],
+          "retorno": "natural32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#7",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "natural32"
+            ],
+            [
+              "b",
+              "natural32"
+            ]
+          ],
+          "retorno": "natural32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#7",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "natural32"
+            ],
+            [
+              "menor",
+              "natural32"
+            ],
+            [
+              "maior",
+              "natural32"
+            ]
+          ],
+          "retorno": "natural32",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#7",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "natural32"
+            ]
+          ],
+          "retorno": "natural32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#8",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "natural64"
+            ],
+            [
+              "b",
+              "natural64"
+            ]
+          ],
+          "retorno": "natural64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#8",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "natural64"
+            ],
+            [
+              "b",
+              "natural64"
+            ]
+          ],
+          "retorno": "natural64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#8",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "natural64"
+            ],
+            [
+              "menor",
+              "natural64"
+            ],
+            [
+              "maior",
+              "natural64"
+            ]
+          ],
+          "retorno": "natural64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#8",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "natural64"
+            ]
+          ],
+          "retorno": "natural64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#9",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "decimal32"
+            ],
+            [
+              "b",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#9",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "decimal32"
+            ],
+            [
+              "b",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#9",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal32"
+            ],
+            [
+              "menor",
+              "decimal32"
+            ],
+            [
+              "maior",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#9",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.mínimo#10",
+          "nome": "mínimo",
+          "parâmetros": [
+            [
+              "a",
+              "decimal64"
+            ],
+            [
+              "b",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.máximo#10",
+          "nome": "máximo",
+          "parâmetros": [
+            [
+              "a",
+              "decimal64"
+            ],
+            [
+              "b",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Em empate devolver a; preservar bits e sinal do zero.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.limitar#10",
+          "nome": "limitar",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal64"
+            ],
+            [
+              "menor",
+              "decimal64"
+            ],
+            [
+              "maior",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Exigir menor <= maior; devolver borda ou valor original.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.absoluto#10",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Magnitude representável; naturais identidade; -0 real -> +0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.raiz_quadrada#1",
+          "nome": "raiz_quadrada",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Raiz real RNE corretamente arredondada; -0 preservado; negativo não zero inválido.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.piso#1",
+          "nome": "piso",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Inteiro matemático para baixo/cima/mais próximo com empate ao par; zero conserva sinal de entrada.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.teto#1",
+          "nome": "teto",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Inteiro matemático para baixo/cima/mais próximo com empate ao par; zero conserva sinal de entrada.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.arredondar#1",
+          "nome": "arredondar",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal32"
+            ]
+          ],
+          "retorno": "decimal32",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Inteiro matemático para baixo/cima/mais próximo com empate ao par; zero conserva sinal de entrada.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.raiz_quadrada#2",
+          "nome": "raiz_quadrada",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Raiz real RNE corretamente arredondada; -0 preservado; negativo não zero inválido.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.piso#2",
+          "nome": "piso",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Inteiro matemático para baixo/cima/mais próximo com empate ao par; zero conserva sinal de entrada.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.teto#2",
+          "nome": "teto",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Inteiro matemático para baixo/cima/mais próximo com empate ao par; zero conserva sinal de entrada.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.matemática.arredondar#2",
+          "nome": "arredondar",
+          "parâmetros": [
+            [
+              "valor",
+              "decimal64"
+            ]
+          ],
+          "retorno": "decimal64",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Inteiro matemático para baixo/cima/mais próximo com empate ao par; zero conserva sinal de entrada.",
+          "público": true
+        }
+      ]
+    },
+    {
+      "módulo": "biblioteca.textos",
+      "descrição": "Operações explícitas por sequência de escalares Unicode, UCD 16.0.0",
+      "estado": "planejado 1.0",
+      "tipos": [],
+      "constantes": [],
+      "funções": [
+        {
+          "id": "biblioteca.textos.começa_com#1",
+          "nome": "começa_com",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "busca",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Comparação exata, sem normalização; busca vazia verdadeira.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.termina_com#1",
+          "nome": "termina_com",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "busca",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Comparação exata, sem normalização; busca vazia verdadeira.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.contém#1",
+          "nome": "contém",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "busca",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Comparação exata, sem normalização; busca vazia verdadeira.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.localizar#1",
+          "nome": "localizar",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "busca",
+              "texto"
+            ]
+          ],
+          "retorno": "opcional[natural64]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Primeira posição escalar base zero; vazio -> presente(0); não encontrado -> ausente.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.recortar#1",
+          "nome": "recortar",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "início",
+              "natural64"
+            ],
+            [
+              "quantidade",
+              "natural64"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0305"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Intervalo [início,início+quantidade); checar matematicamente.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.substituir#1",
+          "nome": "substituir",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "alvo",
+              "texto"
+            ],
+            [
+              "novo",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Alvo não vazio; não sobrepor nem reexaminar substituição.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.dividir#1",
+          "nome": "dividir",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ],
+            [
+              "separador",
+              "texto"
+            ]
+          ],
+          "retorno": "lista[texto]",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Separador não vazio; manter partes vazias.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.juntar#1",
+          "nome": "juntar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[texto]"
+            ],
+            [
+              "separador",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Separador somente entre partes.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.aparar#1",
+          "nome": "aparar",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Remover White_Space UCD16 das duas bordas.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.maiúsculas#1",
+          "nome": "maiúsculas",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Mapeamento completo padrão, independente de localidade.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.minúsculas#1",
+          "nome": "minúsculas",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Mapeamento completo padrão, independente de localidade.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.normalizar_nfc#1",
+          "nome": "normalizar_nfc",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Normalização NFC explícita UCD16.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.codificar_utf8#1",
+          "nome": "codificar_utf8",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "lista[natural8]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Bytes UTF-8 exatos, inclusive NUL/BOM como dado.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.textos.decodificar_utf8#1",
+          "nome": "decodificar_utf8",
+          "parâmetros": [
+            [
+              "dados",
+              "lista[natural8]"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0902"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "UTF-8 estrito; não substituir bytes inválidos.",
+          "público": true
+        }
+      ]
+    },
+    {
+      "módulo": "biblioteca.coleções",
+      "descrição": "Operações não mutáveis sobre coleções; intrínsecos anteriores preservados",
+      "estado": "planejado 1.0",
+      "tipos": [],
+      "constantes": [],
+      "funções": [
+        {
+          "id": "biblioteca.coleções.inverter#1",
+          "nome": "inverter",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[T]"
+            ]
+          ],
+          "retorno": "lista[T]",
+          "genéricos": [
+            "T"
+          ],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Nova lista por valor, ordem inversa; referências preservam identidade.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.concatenar#1",
+          "nome": "concatenar",
+          "parâmetros": [
+            [
+              "a",
+              "lista[T]"
+            ],
+            [
+              "b",
+              "lista[T]"
+            ]
+          ],
+          "retorno": "lista[T]",
+          "genéricos": [
+            "T"
+          ],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "a seguido de b; mesmo T.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.fatiar#1",
+          "nome": "fatiar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[T]"
+            ],
+            [
+              "início",
+              "natural64"
+            ],
+            [
+              "quantidade",
+              "natural64"
+            ]
+          ],
+          "retorno": "lista[T]",
+          "genéricos": [
+            "T"
+          ],
+          "recuperáveis": [
+            "F0305"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Faixa verificada; valor independente.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.chaves#1",
+          "nome": "chaves",
+          "parâmetros": [
+            [
+              "mapa",
+              "dicionário[K,V]"
+            ]
+          ],
+          "retorno": "lista[K]",
+          "genéricos": [
+            "K",
+            "V"
+          ],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Snapshot pela ordem lógica de inserção; K admissível em mapa.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.valores#1",
+          "nome": "valores",
+          "parâmetros": [
+            [
+              "mapa",
+              "dicionário[K,V]"
+            ]
+          ],
+          "retorno": "lista[V]",
+          "genéricos": [
+            "K",
+            "V"
+          ],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Snapshot pela ordem lógica de inserção; K admissível em mapa.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.pares#1",
+          "nome": "pares",
+          "parâmetros": [
+            [
+              "mapa",
+              "dicionário[K,V]"
+            ]
+          ],
+          "retorno": "lista[tupla[K,V]]",
+          "genéricos": [
+            "K",
+            "V"
+          ],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Snapshot pela ordem lógica de inserção; K admissível em mapa.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#1",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[inteiro8]"
+            ]
+          ],
+          "retorno": "lista[inteiro8]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#2",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[inteiro16]"
+            ]
+          ],
+          "retorno": "lista[inteiro16]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#3",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[inteiro32]"
+            ]
+          ],
+          "retorno": "lista[inteiro32]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#4",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[inteiro64]"
+            ]
+          ],
+          "retorno": "lista[inteiro64]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#5",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[natural8]"
+            ]
+          ],
+          "retorno": "lista[natural8]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#6",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[natural16]"
+            ]
+          ],
+          "retorno": "lista[natural16]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#7",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[natural32]"
+            ]
+          ],
+          "retorno": "lista[natural32]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#8",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[natural64]"
+            ]
+          ],
+          "retorno": "lista[natural64]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#9",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[decimal32]"
+            ]
+          ],
+          "retorno": "lista[decimal32]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#10",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[decimal64]"
+            ]
+          ],
+          "retorno": "lista[decimal64]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#11",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[texto]"
+            ]
+          ],
+          "retorno": "lista[texto]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.coleções.ordenar#12",
+          "nome": "ordenar",
+          "parâmetros": [
+            [
+              "itens",
+              "lista[caractere]"
+            ]
+          ],
+          "retorno": "lista[caractere]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Ordem crescente, estável; não muta fonte, mesma semântica de comparação.",
+          "público": true
+        }
+      ]
+    },
+    {
+      "módulo": "biblioteca.caminhos",
+      "descrição": "Formas lexicais locais Windows, sem abrir arquivos",
+      "estado": "planejado 1.0",
+      "tipos": [],
+      "constantes": [],
+      "funções": [
+        {
+          "id": "biblioteca.caminhos.normalizar#1",
+          "nome": "normalizar",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Forma lexical com separador barra invertida, ponto e pais; não prova contenção.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.nome#1",
+          "nome": "nome",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Último componente normal, ou texto vazio.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.pai#1",
+          "nome": "pai",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "opcional[texto]",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Pai lexical quando existe componente normal final.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.extensão#1",
+          "nome": "extensão",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Depois do último ponto não inicial, sem ponto.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.é_absoluto#1",
+          "nome": "é_absoluto",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Drive absoluto válido ou caminho relativo válido.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.juntar#1",
+          "nome": "juntar",
+          "parâmetros": [
+            [
+              "base",
+              "texto"
+            ],
+            [
+              "parte",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "Parte relativa sem ..; normalizar lexicalmente, não sandbox.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.absoluto#1",
+          "nome": "absoluto",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "ambiente",
+          "contrato": "Resolver lexicalmente contra diretório inicial capturado.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.caminhos.diretório_inicial#1",
+          "nome": "diretório_inicial",
+          "parâmetros": [],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "ambiente",
+          "contrato": "Snapshot do diretório inicial; nunca muda por chamada.",
+          "público": true
+        }
+      ]
+    },
+    {
+      "módulo": "biblioteca.arquivos",
+      "descrição": "I/O binário/texto em arquivos locais regulares, handles internos com vida limitada",
+      "estado": "planejado 1.0",
+      "tipos": [],
+      "constantes": [],
+      "funções": [
+        {
+          "id": "biblioteca.arquivos.ler_bytes#1",
+          "nome": "ler_bytes",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "lista[natural8]",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904",
+            "F0905"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Limite em bytes (default 64 MiB); sem truncar; fechar handle.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.ler_bytes#2",
+          "nome": "ler_bytes",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "limite",
+              "natural64"
+            ]
+          ],
+          "retorno": "lista[natural8]",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904",
+            "F0905"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Limite em bytes (default 64 MiB); sem truncar; fechar handle.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.ler_texto#1",
+          "nome": "ler_texto",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0902",
+            "F0903",
+            "F0904",
+            "F0905"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Limite em bytes (default 64 MiB); sem truncar; fechar handle.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.ler_texto#2",
+          "nome": "ler_texto",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "limite",
+              "natural64"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0902",
+            "F0903",
+            "F0904",
+            "F0905"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Limite em bytes (default 64 MiB); sem truncar; fechar handle.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.criar_bytes#1",
+          "nome": "criar_bytes",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "dados",
+              "lista[natural8]"
+            ]
+          ],
+          "retorno": "vazio",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Criar exclusivo",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.criar_texto#1",
+          "nome": "criar_texto",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "dados",
+              "texto"
+            ]
+          ],
+          "retorno": "vazio",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Criar exclusivo",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.escrever_bytes#1",
+          "nome": "escrever_bytes",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "dados",
+              "lista[natural8]"
+            ]
+          ],
+          "retorno": "vazio",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Sobrescrever/truncar explicitamente; erro após abrir pode deixar prefixo.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.escrever_texto#1",
+          "nome": "escrever_texto",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "dados",
+              "texto"
+            ]
+          ],
+          "retorno": "vazio",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Sobrescrever/truncar explicitamente; erro após abrir pode deixar prefixo.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.existe#1",
+          "nome": "existe",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Somente arquivo regular; ausência ou pasta comum -> falso; erro não vira falso.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.tamanho_em_bytes#1",
+          "nome": "tamanho_em_bytes",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "natural64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Tamanho observado de arquivo regular, não promessa de tamanho de leitura.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.arquivos.remover#1",
+          "nome": "remover",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Só arquivo regular por handle; ausente -> falso; sem recursão.",
+          "público": true
+        }
+      ]
+    },
+    {
+      "módulo": "biblioteca.pastas",
+      "descrição": "Diretórios locais; sem operação destrutiva recursiva em 1.0",
+      "estado": "planejado 1.0",
+      "tipos": [
+        {
+          "nome": "Entrada",
+          "espécie": "registro",
+          "campos": [
+            [
+              "nome",
+              "texto"
+            ],
+            [
+              "tipo",
+              "texto"
+            ],
+            [
+              "bytes",
+              "opcional[natural64]"
+            ]
+          ],
+          "público": true
+        }
+      ],
+      "constantes": [],
+      "funções": [
+        {
+          "id": "biblioteca.pastas.existe#1",
+          "nome": "existe",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Pasta comum; ausência ou arquivo regular -> falso.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.pastas.criar#1",
+          "nome": "criar",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Criar somente uma pasta; existente pasta -> falso.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.pastas.remover_vazia#1",
+          "nome": "remover_vazia",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0903",
+            "F0904"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "escrita",
+          "contrato": "Somente pasta vazia; ausência -> falso.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.pastas.listar#1",
+          "nome": "listar",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ]
+          ],
+          "retorno": "lista[biblioteca.pastas.Entrada]",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0902",
+            "F0903",
+            "F0904",
+            "F0905"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Snapshot ordenado por nome escalar; default 100000 entradas; especiais sem seguir.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.pastas.listar#2",
+          "nome": "listar",
+          "parâmetros": [
+            [
+              "caminho",
+              "texto"
+            ],
+            [
+              "limite",
+              "natural64"
+            ]
+          ],
+          "retorno": "lista[biblioteca.pastas.Entrada]",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0902",
+            "F0903",
+            "F0904",
+            "F0905"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "leitura",
+          "contrato": "Snapshot ordenado por nome escalar; default 100000 entradas; especiais sem seguir.",
+          "público": true
+        }
+      ]
+    },
+    {
+      "módulo": "biblioteca.tempo",
+      "descrição": "Calendário gregoriano 1..9999, UTC e monotônico; sem fuso/localidade implícitos",
+      "estado": "planejado 1.0",
+      "tipos": [
+        {
+          "nome": "Data",
+          "espécie": "registro",
+          "campos": [
+            [
+              "ano",
+              "inteiro32"
+            ],
+            [
+              "mês",
+              "inteiro32"
+            ],
+            [
+              "dia",
+              "inteiro32"
+            ]
+          ],
+          "público": true
+        },
+        {
+          "nome": "Horário",
+          "espécie": "registro",
+          "campos": [
+            [
+              "hora",
+              "inteiro32"
+            ],
+            [
+              "minuto",
+              "inteiro32"
+            ],
+            [
+              "segundo",
+              "inteiro32"
+            ],
+            [
+              "nanossegundos",
+              "natural32"
+            ]
+          ],
+          "público": true
+        },
+        {
+          "nome": "Instante",
+          "espécie": "registro",
+          "campos": [
+            [
+              "segundos",
+              "inteiro64"
+            ],
+            [
+              "nanossegundos",
+              "natural32"
+            ]
+          ],
+          "público": true
+        },
+        {
+          "nome": "DataHoraUTC",
+          "espécie": "registro",
+          "campos": [
+            [
+              "data",
+              "biblioteca.tempo.Data"
+            ],
+            [
+              "horário",
+              "biblioteca.tempo.Horário"
+            ]
+          ],
+          "público": true
+        }
+      ],
+      "constantes": [],
+      "funções": [
+        {
+          "id": "biblioteca.tempo.data#1",
+          "nome": "data",
+          "parâmetros": [
+            [
+              "ano",
+              "inteiro32"
+            ],
+            [
+              "mês",
+              "inteiro32"
+            ],
+            [
+              "dia",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.Data",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Validar calendário.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.horário#1",
+          "nome": "horário",
+          "parâmetros": [
+            [
+              "hora",
+              "inteiro32"
+            ],
+            [
+              "minuto",
+              "inteiro32"
+            ],
+            [
+              "segundo",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.Horário",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Validar 24h, segundo 0..59; nanosegundos default 0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.horário#2",
+          "nome": "horário",
+          "parâmetros": [
+            [
+              "hora",
+              "inteiro32"
+            ],
+            [
+              "minuto",
+              "inteiro32"
+            ],
+            [
+              "segundo",
+              "inteiro32"
+            ],
+            [
+              "nanossegundos",
+              "natural32"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.Horário",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Validar 24h, segundo 0..59; nanosegundos default 0.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.é_bissexto#1",
+          "nome": "é_bissexto",
+          "parâmetros": [
+            [
+              "ano",
+              "inteiro32"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Divisível por 4 e não por 100 salvo divisível por 400; ano 1..9999.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.data_válida#1",
+          "nome": "data_válida",
+          "parâmetros": [
+            [
+              "valor",
+              "biblioteca.tempo.Data"
+            ]
+          ],
+          "retorno": "booleano",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Verificação total de domínio para record tipado.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.adicionar_dias#1",
+          "nome": "adicionar_dias",
+          "parâmetros": [
+            [
+              "valor",
+              "biblioteca.tempo.Data"
+            ],
+            [
+              "dias",
+              "inteiro64"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.Data",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Somar dias civis matematicamente, validar domínio final.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.dias_entre#1",
+          "nome": "dias_entre",
+          "parâmetros": [
+            [
+              "a",
+              "biblioteca.tempo.Data"
+            ],
+            [
+              "b",
+              "biblioteca.tempo.Data"
+            ]
+          ],
+          "retorno": "inteiro64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "b - a, em dias civis.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.de_utc#1",
+          "nome": "de_utc",
+          "parâmetros": [
+            [
+              "data",
+              "biblioteca.tempo.Data"
+            ],
+            [
+              "horário",
+              "biblioteca.tempo.Horário"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.Instante",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Converter componentes válidos UTC à epoch com fração normalizada.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.para_utc#1",
+          "nome": "para_utc",
+          "parâmetros": [
+            [
+              "valor",
+              "biblioteca.tempo.Instante"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.DataHoraUTC",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Conversão inversa exata no domínio do calendário.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.somar_segundos#1",
+          "nome": "somar_segundos",
+          "parâmetros": [
+            [
+              "valor",
+              "biblioteca.tempo.Instante"
+            ],
+            [
+              "segundos",
+              "inteiro64"
+            ]
+          ],
+          "retorno": "biblioteca.tempo.Instante",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Somar segundos matemáticos, fração preservada, domínio verificado.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.agora_utc#1",
+          "nome": "agora_utc",
+          "parâmetros": [],
+          "retorno": "biblioteca.tempo.Instante",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0906"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "relógio",
+          "contrato": "Relógio civil do SO UTC, não monotônico.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.monotônico_ns#1",
+          "nome": "monotônico_ns",
+          "parâmetros": [],
+          "retorno": "natural64",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0906"
+          ],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "relógio",
+          "contrato": "Nanosegundos desde primeira chamada válida no processo; não horário civil.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.formatar_data#1",
+          "nome": "formatar_data",
+          "parâmetros": [
+            [
+              "valor",
+              "biblioteca.tempo.Data"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "AAAA-MM-DD.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.analisar_data#1",
+          "nome": "analisar_data",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "opcional[biblioteca.tempo.Data]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Somente formato ASCII exato e domínio; inválido -> ausente.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.formatar_utc#1",
+          "nome": "formatar_utc",
+          "parâmetros": [
+            [
+              "valor",
+              "biblioteca.tempo.Instante"
+            ]
+          ],
+          "retorno": "texto",
+          "genéricos": [],
+          "recuperáveis": [
+            "F0901"
+          ],
+          "fatais": [
+            "F0801",
+            "F0803"
+          ],
+          "alocação_potencial": true,
+          "efeito": "puro",
+          "contrato": "AAAA-MM-DDTHH:MM:SS.nnnnnnnnnZ.",
+          "público": true
+        },
+        {
+          "id": "biblioteca.tempo.analisar_utc#1",
+          "nome": "analisar_utc",
+          "parâmetros": [
+            [
+              "valor",
+              "texto"
+            ]
+          ],
+          "retorno": "opcional[biblioteca.tempo.Instante]",
+          "genéricos": [],
+          "recuperáveis": [],
+          "fatais": [],
+          "alocação_potencial": false,
+          "efeito": "puro",
+          "contrato": "Z UTC, fração omitida ou 1..9 dígitos; inválido -> ausente.",
+          "público": true
+        }
+      ]
+    }
+  ],
+  "futuros": [
+    "biblioteca.matemática_avançada",
+    "biblioteca.tempo_zonas",
+    "biblioteca.bancos.sqlite",
+    "biblioteca.redes.http",
+    "biblioteca.redes.tcp",
+    "biblioteca.interface_gráfica",
+    "biblioteca.gráficos",
+    "biblioteca.jogos",
+    "biblioteca.áudio"
+  ]
+}

@@ -1,0 +1,5 @@
+classe C:
+    x: inteiro
+    público construtor():
+        passar
+obj = C()

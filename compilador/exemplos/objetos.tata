@@ -1,0 +1,16 @@
+classe Pessoa:
+    privado nome: texto
+    público idade: inteiro = 0
+    público construtor(nome: texto):
+        este.nome = nome
+    público função apresentar():
+        mostrar(este.nome, este.idade)
+    público função aniversário():
+        este.idade += 1
+    público função referência() -> Pessoa:
+        retornar este
+p = Pessoa("Ana")
+q = p
+q.aniversário()
+p.apresentar()
+mostrar(p == q, p == Pessoa("Ana"), p == p.referência())

@@ -1,0 +1,10 @@
+importar biblioteca.matemática como mat
+importar biblioteca.textos como tx
+importar biblioteca.coleções como col
+importar biblioteca.tempo como tempo
+
+mostrar(mat.máximo(12, 20), mat.raiz_quadrada(81.0))
+mostrar(tx.juntar(tx.dividir("Tatá,offline", ","), " - "))
+números: lista[inteiro] = [3, 1, 2]
+mostrar(col.ordenar(números), números)
+mostrar(tempo.é_bissexto(2024))

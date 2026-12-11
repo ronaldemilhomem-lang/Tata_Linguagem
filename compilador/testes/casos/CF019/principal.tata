@@ -1,0 +1,7 @@
+importar biblioteca.matemática como mat
+detalhar(erros.tratamento = explícito):
+    tentar:
+        mostrar(mat.raiz_quadrada(-1.0))
+    capturar erro:
+        detalhar(erros.tratamento = propagar):
+            mostrar(erro.código)

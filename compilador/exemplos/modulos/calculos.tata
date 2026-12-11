@@ -1,0 +1,9 @@
+módulo calculos
+
+público constante fator = 2
+
+privado função dobro(n: inteiro) -> inteiro:
+    retornar n * fator
+
+público função quadruplo(n: inteiro) -> inteiro:
+    retornar dobro(dobro(n))
