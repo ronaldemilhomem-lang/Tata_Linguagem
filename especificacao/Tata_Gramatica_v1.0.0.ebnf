@@ -1,0 +1,135 @@
+(* TATA-GRAM-10 — Gramática sintática final da edição Tatá 1.0, v1.0.0, 10/12/2026.
+   Produções e terminais idênticos a TATA-GRAM-08, apenas este comentário atualizado.
+   Notação: = definição; , sequência; | alternativa; [ ] opção;
+   { } repetição (zero ou mais); ( ) agrupamento; "..." terminal; ; fim.
+   Maiúsculas sem aspas são terminais léxicos:
+     IDENTIFICADOR, INTEIRO_LITERAL, DECIMAL_LITERAL, TEXTO_LITERAL,
+     CARACTERE_LITERAL, NOVA_LINHA, INDENTA, DESINDENTA, FIM.
+   Cada arquivo usa exatamente arquivo_entrada ou arquivo_modulo conforme driver.
+   Léxico, condições contextuais e semântica: TATA-SPEC-1.0 (consolidações C01–C14).
+   Sintaxe aceita não implica código semanticamente válido.
+*)
+
+arquivo_entrada = prefixo, { item_entrada }, FIM ;
+arquivo_modulo = prefixo, { declaracao_topo }, FIM ;
+prefixo = [ cabecalho_modulo ], { importacao } ;
+cabecalho_modulo = "módulo", caminho, NOVA_LINHA ;
+importacao = "importar", caminho, [ "como", IDENTIFICADOR ], NOVA_LINHA ;
+caminho = IDENTIFICADOR, { ".", IDENTIFICADOR } ;
+
+item_entrada = declaracao_topo | instrucao_sem_constante ;
+declaracao_topo = [ visibilidade_topo ], nucleo_declaracao ;
+visibilidade_topo = "público" | "privado" ;
+nucleo_declaracao = declaracao_constante | funcao | classe | interface | registro ;
+declaracao_constante = "constante", IDENTIFICADOR, [ ":", tipo ], "=", expressao, NOVA_LINHA ;
+
+(* Tipos, declaração e uso de parâmetros genéricos: regras semânticas nas Etapas 03 e 05. *)
+tipo = caminho, [ argumentos_tipo ] ;
+argumentos_tipo = "[", lista_tipos, "]" ;
+lista_tipos = tipo, [ ",", [ lista_tipos ] ] ;
+parametros_genericos = "[", lista_parametros_genericos, "]" ;
+lista_parametros_genericos = parametro_generico, [ ",", [ lista_parametros_genericos ] ] ;
+parametro_generico = IDENTIFICADOR, [ ":", tipo ] ;
+bases = tipo, { ",", tipo } ;
+
+funcao = assinatura, ":", bloco ;
+assinatura = "função", IDENTIFICADOR, [ parametros_genericos ], "(",
+             [ lista_parametros ], ")", [ "->", tipo ] ;
+lista_parametros = parametro, [ ",", [ lista_parametros ] ] ;
+parametro = IDENTIFICADOR, ":", tipo ;
+
+(* A gramática distingue corpos de tipos dos blocos de instruções. *)
+classe = [ "abstrata" ], "classe", IDENTIFICADOR, [ parametros_genericos ],
+         [ "herda", tipo ], [ "implementa", bases ], ":",
+         NOVA_LINHA, INDENTA, membro_classe, { membro_classe }, DESINDENTA ;
+membro_classe = "passar", NOVA_LINHA
+              | [ visibilidade_membro ], ( campo_classe | construtor | metodo_classe ) ;
+visibilidade_membro = "público" | "privado" | "protegido" ;
+campo_classe = IDENTIFICADOR, ":", tipo, [ "=", expressao ], NOVA_LINHA
+             | "constante", IDENTIFICADOR, ":", tipo, "=", expressao, NOVA_LINHA ;
+construtor = "construtor", "(", [ lista_parametros ], ")", ":", bloco ;
+metodo_classe = funcao
+              | "virtual", funcao
+              | "sobrescrever", funcao
+              | "estática", funcao
+              | "abstrata", assinatura, NOVA_LINHA ;
+interface = "interface", IDENTIFICADOR, [ parametros_genericos ], [ "herda", bases ], ":",
+            NOVA_LINHA, INDENTA, membro_interface, { membro_interface }, DESINDENTA ;
+membro_interface = assinatura, NOVA_LINHA | "passar", NOVA_LINHA ;
+registro = "registro", IDENTIFICADOR, [ parametros_genericos ], ":",
+           NOVA_LINHA, INDENTA, membro_registro, { membro_registro }, DESINDENTA ;
+membro_registro = IDENTIFICADOR, ":", tipo, [ "=", expressao ], NOVA_LINHA
+                | "passar", NOVA_LINHA ;
+
+(* Blocos exigem pelo menos uma instrução. Um bloco vazio usa passar. *)
+bloco = NOVA_LINHA, INDENTA, instrucao, { instrucao }, DESINDENTA ;
+instrucao = declaracao_constante | instrucao_sem_constante ;
+instrucao_sem_constante = instrucao_simples | instrucao_composta ;
+instrucao_simples = ( variavel_explicita | declaracao_tipificada | instrucao_posfixa
+                      | "parar" | "continuar" | "passar" | retorno | lancamento ), NOVA_LINHA ;
+variavel_explicita = "variável", IDENTIFICADOR, [ ":", tipo ], "=", expressao ;
+declaracao_tipificada = IDENTIFICADOR, ":", tipo, "=", expressao ;
+(* Se houver atribuição, o alvo é nome simples ou pós-fixo terminado em membro/índice.
+   Sem atribuição, o pós-fixo deve terminar em chamada normal ou genérica. *)
+instrucao_posfixa = posfixo, [ operador_atribuicao, expressao ] ;
+operador_atribuicao = "=" | "+=" | "-=" | "*=" | "/=" | "%=" | "**="
+                    | "&=" | "|=" | "^=" | "<<=" | ">>=" ;
+retorno = "retornar", [ expressao ] ;
+lancamento = "lançar", [ expressao ] ;
+
+instrucao_composta = condicional | enquanto | para | repetir | escolha | detalhamento | protecao ;
+(* Uma captura, finalmente opcional; ou somente finalmente. *)
+protecao = "tentar", ":", bloco,
+           ( captura, [ finalizacao ] | finalizacao ) ;
+captura = "capturar", IDENTIFICADOR, ":", bloco ;
+finalizacao = "finalmente", ":", bloco ;
+condicional = "se", expressao, ":", bloco, [ "senão", alternativa_condicional ] ;
+alternativa_condicional = condicional | ":", bloco ;
+enquanto = "enquanto", expressao, ":", bloco ;
+para = "para", IDENTIFICADOR, "em", expressao, ":", bloco ;
+repetir = "repetir", ( expressao, "vezes", ":", bloco
+                    | ":", bloco, "até", expressao, NOVA_LINHA ) ;
+escolha = "escolher", expressao, ":", NOVA_LINHA, INDENTA,
+          ramo_caso, { ramo_caso }, [ ramo_padrao ], DESINDENTA ;
+ramo_caso = "caso", expressao, { ",", expressao }, ":", bloco ;
+ramo_padrao = "padrão", ":", bloco ;
+(* Catálogo estático de políticas definido em TATA-SPEC-07. *)
+detalhamento = "detalhar", "(", lista_opcoes, ")", ":", bloco ;
+lista_opcoes = opcao_detalhe, [ ",", [ lista_opcoes ] ] ;
+opcao_detalhe = caminho, "=", expressao ;
+
+(* Expressões, do menor para o maior nível de precedência.
+   Repetições infixas binárias são associadas à esquerda.
+   Potência associa à direita. Comparações encadeadas são inválidas. *)
+expressao = disjuncao ;
+disjuncao = conjuncao, { "ou", conjuncao } ;
+conjuncao = negacao, { "e", negacao } ;
+negacao = "não", negacao | comparacao ;
+comparacao = bit_ou, [ operador_comparacao, bit_ou ] ;
+operador_comparacao = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+bit_ou = bit_xor, { "|", bit_xor } ;
+bit_xor = bit_e, { "^", bit_e } ;
+bit_e = deslocamento, { "&", deslocamento } ;
+deslocamento = adicao, { ( "<<" | ">>" ), adicao } ;
+adicao = multiplicacao, { ( "+" | "-" ), multiplicacao } ;
+multiplicacao = unario, { ( "*" | "/" | "%" ), unario } ;
+unario = ( "+" | "-" | "~" ), unario | potencia ;
+potencia = posfixo, [ "**", unario ] ;
+posfixo = primario, { sufixo } ;
+sufixo = acesso_membro | acesso_indice | chamada | chamada_generica ;
+acesso_membro = ".", IDENTIFICADOR ;
+acesso_indice = "[", expressao, "]" ;
+chamada = "(", [ lista_expressoes ], ")" ;
+chamada_generica = "::", argumentos_tipo, chamada ;
+lista_expressoes = expressao, [ ",", [ lista_expressoes ] ] ;
+
+primario = IDENTIFICADOR | literal | "este" | "ancestral"
+         | parentetizado | lista_literal | mapa_literal ;
+literal = INTEIRO_LITERAL | DECIMAL_LITERAL | TEXTO_LITERAL | CARACTERE_LITERAL
+        | "verdadeiro" | "falso" | "ausente" ;
+(* (x) agrupa; (x,) e (x,y) são tuplas; () não é literal. *)
+parentetizado = "(", expressao, [ ",", [ lista_expressoes ] ], ")" ;
+lista_literal = "[", [ lista_expressoes ], "]" ;
+mapa_literal = "{", [ lista_pares ], "}" ;
+lista_pares = par_mapa, [ ",", [ lista_pares ] ] ;
+par_mapa = expressao, ":", expressao ;
