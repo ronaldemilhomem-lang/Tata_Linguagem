@@ -1,0 +1,10 @@
+# Calculadora Tatá
+primeiro = inteiro(ler("Primeiro número: "))
+segundo = inteiro(ler("Segundo número: "))
+mostrar("Soma:", primeiro + segundo)
+mostrar("Subtração:", primeiro - segundo)
+mostrar("Multiplicação:", primeiro * segundo)
+se segundo != 0:
+    mostrar("Divisão:", decimal(primeiro) / decimal(segundo))
+senão:
+    mostrar("Não pode dividir por zero")

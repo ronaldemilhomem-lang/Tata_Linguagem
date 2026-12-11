@@ -1,0 +1,2 @@
+constante TOTAL = 2 + 3 * 4
+mostrar(TOTAL)
